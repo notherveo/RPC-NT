@@ -180,6 +180,36 @@ PLAYING
 - While your status is **Invisible**, activity is shown to nobody. Activity
   sharing must also be enabled (see below).
 
+## Cloud / VPS (24/7, official Social SDK)
+
+Want the presence to stay on when your PC and Discord desktop app are off?
+There is an optional `cloud/` client that runs headlessly on a Linux VPS using
+Discord's **official Social SDK**, authorized once through Discord's normal
+OAuth2 consent screen (minimal `openid sdk.social_layer_presence` scopes — no
+password, no account token, no self-bot).
+
+It needs a few one-time steps in the Developer Portal (enable **Discord Social
+SDK**, enable **Public Client**, download the Linux SDK archive) and a quick
+build. Full walkthrough, systemd unit, and the honest risk/ToS note are in
+**[`cloud/README.md`](cloud/README.md)**.
+
+Quick summary once you're on the VPS:
+
+```bash
+# 1. Developer Portal: enable Social SDK + Public Client, add redirect URI
+#    http://127.0.0.1:53682/callback, download Linux SDK -> cloud/lib/discord_social_sdk/
+# 2. Config + one-time authorization
+cp presence.example.json presence.json   # edit: your Application ID + text
+python3 cloud/auth.py                    # approve in browser, paste redirect URL
+# 3. Build + run
+cmake -S cloud -B cloud/build -DCMAKE_BUILD_TYPE=Release && cmake --build cloud/build -j
+./cloud/build/rpc-cloud --config presence.json --tokens cloud/tokens.json
+```
+
+`cloud/tokens.json`, `cloud/lib/`, `cloud/build/`, and `presence.json` are all
+gitignored. Only run this on your own account — using it for spam, automation,
+or multiple accounts is not intended and is against Discord's terms.
+
 ## Troubleshooting
 
 - **Nothing shows up**
@@ -246,4 +276,10 @@ rpc_nt.py                 the tool (single file)
 presence.example.json     starter config — copy to presence.json
 requirements.txt          pypresence
 tests/                    unit + fake-IPC integration tests
+cloud/                    optional 24/7 VPS client (Discord Social SDK + OAuth, C++20)
+  auth.py                 one-time OAuth2 PKCE helper (stdlib only)
+  src/main.cpp            headless Rich Presence client
+  CMakeLists.txt          builds rpc-cloud (expects SDK in cloud/lib/discord_social_sdk)
+  deploy/rpc-cloud.service  systemd unit
+  README.md               full VPS setup, ban-risk / ToS notes
 ```

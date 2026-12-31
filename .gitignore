@@ -7,3 +7,9 @@ rpc_nt.log
 # Personal config (your Discord Application ID and custom presence)
 presence.json
 .env
+
+# Cloud client: OAuth tokens, vendored Discord SDK archive, build output
+cloud/tokens.json
+cloud/tokens.json.tmp
+cloud/lib/
+cloud/build/
