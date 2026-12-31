@@ -95,8 +95,9 @@ by Discord to once per 15 s).
 Two Social SDK differences from the local tool:
 
 - The title line ("Playing **App Name**") comes from your application's name in
-  the Developer Portal. The SDK treats the activity `name` field as partial and
-  overwrites it, so rename the app in the portal to change the title.
+  the Developer Portal on most client surfaces. You can also set `"name"` in
+  `presence.json` (calls `activity.SetName`), though Discord's Social SDK may
+  override it with the Developer Portal app name.
 - The SDK docs note that only the `playing` activity type is really used by
   Social SDK integrations; other `activity_type` values are still sent, but may
   render as "Playing".
