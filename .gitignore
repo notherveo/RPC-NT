@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+rpc_nt.log
+
+# Personal config (your Discord Application ID and custom presence)
+presence.json
+.env

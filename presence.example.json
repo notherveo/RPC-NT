@@ -1,0 +1,16 @@
+{
+  "client_id": "YOUR_APPLICATION_ID",
+  "activity_type": "playing",
+  "status_display_type": "details",
+  "details": "Coding in Python",
+  "state": "Building something cool",
+  "large_image": "https://raw.githubusercontent.com/github/explore/main/topics/python/python.png",
+  "large_text": "Python",
+  "small_image": "",
+  "small_text": "",
+  "buttons": [
+    { "label": "RPC docs", "url": "https://docs.discord.com/developers/topics/rpc" },
+    { "label": "Example", "url": "https://example.com" }
+  ],
+  "elapsed": true
+}
